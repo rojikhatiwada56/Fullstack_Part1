@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Stack Development — Roji Khatiwada</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Roji Khatiwada</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="fullstack.html" class="active">Full Stack</a>
+      <a href="html.html">HTML</a>
+      <a href="css.html">CSS</a>
+      <a href="bootstrap.html">Bootstrap</a>
+      <a href="javascript.html">JavaScript</a>
+      <a href="about.html#contact" class="nav-hire">Hire Me →</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-drawer" id="navDrawer">
+  <a href="index.html">🏠 Home</a>
+  <a href="about.html">👤 About Me</a>
+  <a href="fullstack.html" class="active">🌐 Full Stack Development</a>
+  <a href="html.html">📄 HTML</a>
+  <a href="css.html">🎨 CSS</a>
+  <a href="bootstrap.html">⚡ Bootstrap</a>
+  <a href="javascript.html">⚙️ JavaScript</a>
+  <a href="about.html#contact">💼 Hire Me →</a>
+</div>
+
+<!-- HERO -->
+<section class="page-hero" style="background:linear-gradient(135deg,var(--rose),var(--peach),var(--lemon))">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="page-hero-content">
+    <span class="eyebrow" style="background:var(--rose);color:var(--rose-dark)">Section 01</span>
+    <h1 class="section-title" style="margin-top:.5rem">What is Full Stack Development?</h1>
+    <p class="section-sub" style="margin:0 auto;text-align:center">
+      Understanding the complete web stack — from the browser to the database and everything in between.
+    </p>
+  </div>
+</section>
+
+<!-- DEFINITION -->
+<section class="section-pad" style="background:var(--white)">
+  <div class="container">
+    <span class="eyebrow">Definition</span>
+    <h2 class="section-title">Full Stack Development</h2>
+    <div class="divider"></div>
+    <p class="section-sub">
+      Full stack development means working across all layers of a web application — the parts users see (frontend),
+      the logic running on servers (backend), and the data storage (database). A full stack developer understands
+      how all three communicate.
+    </p>
+    <div class="mt-lg" style="display:grid;gap:.7rem;max-width:560px">
+      <div style="background:var(--rose);border:1.5px solid var(--rose-mid);border-radius:var(--radius-md);padding:1.3rem 1.6rem;display:flex;align-items:center;gap:1rem">
+        <span style="font-size:1.6rem">🖥️</span>
+        <div>
+          <strong>Frontend (Client)</strong><br>
+          <span style="font-size:.83rem;color:var(--ink-mid)">HTML · CSS · JavaScript · Bootstrap — what the user sees and interacts with in their browser</span>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:1.3rem;color:var(--ink-soft)">↕ HTTP Requests &amp; Responses</div>
+      <div style="background:var(--lilac);border:1.5px solid var(--lilac-mid);border-radius:var(--radius-md);padding:1.3rem 1.6rem;display:flex;align-items:center;gap:1rem">
+        <span style="font-size:1.6rem">⚙️</span>
+        <div>
+          <strong>Backend (Server)</strong><br>
+          <span style="font-size:.83rem;color:var(--ink-mid)">PHP · Python · Node.js — processes requests, applies business logic, calls the database</span>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:1.3rem;color:var(--ink-soft)">↕ SQL / NoSQL Queries</div>
+      <div style="background:var(--sage);border:1.5px solid var(--sage-mid);border-radius:var(--radius-md);padding:1.3rem 1.6rem;display:flex;align-items:center;gap:1rem">
+        <span style="font-size:1.6rem">🗄️</span>
+        <div>
+          <strong>Database</strong><br>
+          <span style="font-size:.83rem;color:var(--ink-mid)">MySQL · PostgreSQL · MongoDB — stores, retrieves, and manages all application data persistently</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE LAYERS -->
+<section class="section-pad" style="background:var(--cream)">
+  <div class="container">
+    <span class="eyebrow">Layer by Layer</span>
+    <h2 class="section-title">The Layers Explained</h2>
+    <div class="divider"></div>
+    <div class="info-grid mt-md">
+      <div class="info-card" style="background:var(--rose);border-color:var(--rose-mid)">
+        <div class="ic-icon">🎨</div>
+        <div class="ic-title">Frontend</div>
+        <div class="ic-desc">Everything a user sees and touches. Built with HTML (structure), CSS (style), and JavaScript (behaviour). Frameworks like Bootstrap speed up development with pre-built responsive components.</div>
+      </div>
+      <div class="info-card" style="background:var(--lilac);border-color:var(--lilac-mid)">
+        <div class="ic-icon">⚙️</div>
+        <div class="ic-title">Backend</div>
+        <div class="ic-desc">The server-side logic. It receives HTTP requests from the browser, processes them (authentication, validation, calculations), queries the database, and returns a response — typically as JSON.</div>
+      </div>
+      <div class="info-card" style="background:var(--sage);border-color:var(--sage-mid)">
+        <div class="ic-icon">🗄️</div>
+        <div class="ic-title">Database</div>
+        <div class="ic-desc">Where data lives permanently. Relational databases (MySQL) use structured tables and SQL. Document databases (MongoDB) store flexible JSON-like objects. Both serve different use cases.</div>
+      </div>
+      <div class="info-card" style="background:var(--sky);border-color:var(--sky-mid)">
+        <div class="ic-icon">🔗</div>
+        <div class="ic-title">APIs</div>
+        <div class="ic-desc">APIs (Application Programming Interfaces) are the glue. A REST API exposes endpoints that the frontend calls using fetch(). The server responds with JSON data the frontend renders as HTML.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHP SECTION -->
+<section class="section-pad" style="background:var(--white)">
+  <div class="container">
+    <span class="eyebrow" style="background:var(--lilac);color:var(--lilac-dark)">Currently Learning</span>
+    <h2 class="section-title">PHP — My Backend Skill</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--lilac-dark),var(--lilac-mid))"></div>
+    <p class="section-sub">
+      Alongside my frontend skills, I am currently learning <strong>PHP</strong> as my backend language.
+      PHP is one of the most widely used server-side languages in the world, powering platforms like
+      WordPress and millions of websites globally.
+    </p>
+    <div class="mt-md" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem">
+      <div style="background:var(--lilac);border:1.5px solid var(--lilac-mid);border-radius:var(--radius-md);padding:1.6rem;position:relative;overflow:hidden">
+        <div style="position:absolute;top:-20px;right:-20px;font-size:5rem;opacity:.08">🐘</div>
+        <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1rem">
+          <span style="font-size:1.8rem">🐘</span>
+          <div>
+            <div style="font-family:var(--serif);font-weight:700;font-size:1.05rem;color:var(--ink)">PHP</div>
+            <div style="font-size:.72rem;font-weight:700;color:var(--lilac-dark);letter-spacing:.08em;text-transform:uppercase">Currently Learning</div>
+          </div>
+          <span style="margin-left:auto;background:var(--lilac-dark);color:#fff;font-size:.65rem;font-weight:700;padding:.2rem .7rem;border-radius:99px;letter-spacing:.06em">IN PROGRESS</span>
+        </div>
+        <p style="font-size:.87rem;color:var(--ink-mid);line-height:1.85;margin-bottom:1rem">
+          PHP (Hypertext Preprocessor) is a server-side scripting language designed for web development.
+          It runs on the server, generates HTML dynamically, and communicates with databases like MySQL.
+        </p>
+        <div style="margin-bottom:.3rem;display:flex;justify-content:space-between;font-size:.75rem;font-weight:600">
+          <span>Current Level</span><span style="color:var(--lilac-dark)">45% — Beginner</span>
+        </div>
+        <div style="height:8px;background:rgba(123,104,200,.15);border-radius:99px;overflow:hidden">
+          <div style="height:100%;width:45%;background:linear-gradient(90deg,var(--lilac-dark),var(--lilac-mid));border-radius:99px"></div>
+        </div>
+      </div>
+      <div style="background:var(--peach);border:1.5px solid var(--peach-mid);border-radius:var(--radius-md);padding:1.6rem">
+        <div style="font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--ink);margin-bottom:.8rem">📚 What I Have Learned So Far</div>
+        <ul style="font-size:.87rem;color:var(--ink-mid);line-height:2.1;list-style:none">
+          <li>✅ PHP syntax — variables, arrays, loops, functions</li>
+          <li>✅ Sending JSON responses with <code style="font-family:var(--mono);font-size:.8rem;background:rgba(0,0,0,.06);padding:.1rem .35rem;border-radius:.25rem">json_encode()</code></li>
+          <li>✅ Setting headers with <code style="font-family:var(--mono);font-size:.8rem;background:rgba(0,0,0,.06);padding:.1rem .35rem;border-radius:.25rem">header()</code></li>
+          <li>✅ Building a simple REST API endpoint</li>
+          <li>✅ Connecting PHP to a MySQL database</li>
+          <li>🔄 Currently learning form handling &amp; POST requests</li>
+          <li>⏳ Next up — sessions, authentication &amp; security</li>
+        </ul>
+      </div>
+      <div style="background:var(--rose);border:1.5px solid var(--rose-mid);border-radius:var(--radius-md);padding:1.6rem">
+        <div style="font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--ink);margin-bottom:.8rem">💡 Why PHP?</div>
+        <p style="font-size:.87rem;color:var(--ink-mid);line-height:1.85;margin-bottom:.8rem">
+          As a Computer Systems Engineering student, understanding server-side programming is essential.
+          PHP is beginner-friendly, widely supported, and pairs naturally with MySQL — making it the
+          perfect starting point for backend development.
+        </p>
+        <p style="font-size:.87rem;color:var(--ink-mid);line-height:1.85">
+          Learning PHP alongside my frontend skills means I am moving closer every day to being a
+          true <strong style="color:var(--ink)">full stack developer</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CODE EXAMPLE -->
+<section class="section-pad" style="background:var(--cream)">
+  <div class="container">
+    <span class="eyebrow">Code Example</span>
+    <h2 class="section-title">Frontend Calling a PHP Backend</h2>
+    <div class="divider"></div>
+    <p class="section-sub">
+      This is the most fundamental full stack interaction: JavaScript in the browser
+      fetching data from a PHP server endpoint.
+    </p>
+    <div class="code-wrap mt-md">
+      <div class="code-bar">
+        <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
+        <span class="code-filename">app.js — Frontend fetch call</span>
+      </div>
+      <pre><span class="cm">// 1. The frontend sends an HTTP GET request to the PHP backend</span>
+<span class="kw">async function</span> <span class="fn">loadUsers</span>() {
+  <span class="kw">const</span> response = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="st">'api/users.php'</span>);
+  <span class="kw">const</span> data     = <span class="kw">await</span> response.<span class="fn">json</span>();  <span class="cm">// Parse JSON</span>
+
+  <span class="cm">// 2. Render each user into the DOM</span>
+  data.<span class="fn">forEach</span>(user =&gt; {
+    <span class="kw">const</span> el = document.<span class="fn">createElement</span>(<span class="st">'li'</span>);
+    el.textContent = user.name;
+    document.<span class="fn">querySelector</span>(<span class="st">'#user-list'</span>).<span class="fn">append</span>(el);
+  });
+}
+
+<span class="fn">loadUsers</span>();</pre>
+    </div>
+    <div class="code-wrap mt-md">
+      <div class="code-bar">
+        <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
+        <span class="code-filename">api/users.php — Backend PHP endpoint</span>
+      </div>
+      <pre><span class="tg">&lt;?php</span>
+<span class="cm">// 3. Backend receives the GET request and responds with JSON</span>
+<span class="fn">header</span>(<span class="st">'Content-Type: application/json'</span>);
+<span class="fn">header</span>(<span class="st">'Access-Control-Allow-Origin: *'</span>);
+
+<span class="kw">$users</span> = [
+  [<span class="st">'id'</span> =&gt; <span class="nm">1</span>, <span class="st">'name'</span> =&gt; <span class="st">'Roji Khatiwada'</span>],
+  [<span class="st">'id'</span> =&gt; <span class="nm">2</span>, <span class="st">'name'</span> =&gt; <span class="st">'Alice Johnson'</span>]
+];
+
+<span class="kw">echo</span> <span class="fn">json_encode</span>(<span class="kw">$users</span>);
+<span class="tg">?&gt;</span></pre>
+    </div>
+  </div>
+</section>
+
+<nav class="page-nav">
+  <div></div>
+  <a href="html.html" class="pn-link" style="margin-left:auto">
+    <div><div class="pn-dir">Next Section</div><div class="pn-name">Section 02 — HTML</div></div>
+    <div class="pn-arrow">→</div>
+  </a>
+</nav>
+
+<footer class="footer">
+  <p>Built with passion 🔥 &nbsp; Real Code 💻 &nbsp; Big dreams 🚀 &nbsp; by Roji Khatiwada 🌸</p>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const drawer = document.getElementById('navDrawer');
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('open');
+    drawer.classList.toggle('open');
+  });
+</script>
+</body>
+</html>

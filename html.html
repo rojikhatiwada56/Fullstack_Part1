@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML — Roji Khatiwada</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Roji Khatiwada</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="about.html">About</a>
+      <a href="fullstack.html">Full Stack</a><a href="html.html" class="active">HTML</a>
+      <a href="css.html">CSS</a><a href="bootstrap.html">Bootstrap</a>
+      <a href="javascript.html">JavaScript</a>
+      <a href="about.html#contact" class="nav-hire">Hire Me →</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-drawer" id="navDrawer">
+  <a href="index.html">🏠 Home</a><a href="about.html">👤 About Me</a>
+  <a href="fullstack.html">🌐 Full Stack Development</a>
+  <a href="html.html" class="active">📄 HTML</a><a href="css.html">🎨 CSS</a>
+  <a href="bootstrap.html">⚡ Bootstrap</a><a href="javascript.html">⚙️ JavaScript</a>
+  <a href="about.html#contact">💼 Hire Me →</a>
+</div>
+
+<section class="page-hero" style="background:linear-gradient(135deg,var(--sage),var(--lemon),var(--sky))">
+  <div class="blob blob-1" style="background:var(--sage)"></div>
+  <div class="blob blob-2" style="background:var(--lemon)"></div>
+  <div class="page-hero-content">
+    <span class="eyebrow" style="background:var(--sage);color:var(--sage-dark)">Section 02</span>
+    <h1 class="section-title" style="margin-top:.5rem">HTML</h1>
+    <p class="section-sub" style="margin:0 auto;text-align:center">HyperText Markup Language — the skeleton of every web page. Understanding structure, semantics, and accessibility.</p>
+  </div>
+</section>
+
+<!-- DOCUMENT STRUCTURE -->
+<section class="section-pad" style="background:var(--white)">
+  <div class="container">
+    <span class="eyebrow" style="background:var(--sage);color:var(--sage-dark)">The Basics</span>
+    <h2 class="section-title">HTML Document Structure</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--sage-dark),var(--sage-mid))"></div>
+    <p class="section-sub">Every HTML file follows the same boilerplate structure. Each part plays a specific role that the browser relies on.</p>
+    <div class="code-wrap mt-md">
+      <div class="code-bar">
+        <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
+        <span class="code-filename">index.html — Boilerplate structure</span>
+      </div>
+      <pre><span class="cm">&lt;!-- Tells the browser this is HTML5 --&gt;</span>
+<span class="tg">&lt;!DOCTYPE html&gt;</span>
+<span class="tg">&lt;html</span> <span class="at">lang</span>=<span class="vl">"en"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;head&gt;</span>
+  <span class="tg">&lt;meta</span> <span class="at">charset</span>=<span class="vl">"UTF-8"</span> <span class="tg">/&gt;</span>
+  <span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="vl">"viewport"</span> <span class="at">content</span>=<span class="vl">"width=device-width, initial-scale=1.0"</span> <span class="tg">/&gt;</span>
+  <span class="tg">&lt;title&gt;</span>Page Title — shown in browser tab<span class="tg">&lt;/title&gt;</span>
+  <span class="tg">&lt;link</span> <span class="at">rel</span>=<span class="vl">"stylesheet"</span> <span class="at">href</span>=<span class="vl">"style.css"</span> <span class="tg">/&gt;</span>
+<span class="tg">&lt;/head&gt;</span>
+<span class="tg">&lt;body&gt;</span>
+  <span class="tg">&lt;h1&gt;</span>Hello World<span class="tg">&lt;/h1&gt;</span>
+<span class="tg">&lt;/body&gt;</span>
+<span class="tg">&lt;/html&gt;</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- SEMANTIC ELEMENTS -->
+<section class="section-pad" style="background:var(--cream)">
+  <div class="container">
+    <span class="eyebrow" style="background:var(--sage);color:var(--sage-dark)">Semantic HTML</span>
+    <h2 class="section-title">Meaningful Elements</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--sage-dark),var(--sage-mid))"></div>
+    <p class="section-sub">Semantic elements tell the browser (and screen readers) what content <em>means</em>, not just how it looks. This improves accessibility and SEO.</p>
+    <div class="info-grid mt-md">
+      <div class="info-card" style="background:var(--sage);border-color:var(--sage-mid)">
+        <div class="ic-icon">🏗️</div>
+        <div class="ic-title">&lt;header&gt; &amp; &lt;footer&gt;</div>
+        <div class="ic-desc">Mark the top and bottom of a page or section. Screen readers announce these as landmarks so users can jump between them instantly.</div>
+      </div>
+      <div class="info-card" style="background:var(--sky);border-color:var(--sky-mid)">
+        <div class="ic-icon">🧭</div>
+        <div class="ic-title">&lt;nav&gt;</div>
+        <div class="ic-desc">Wraps navigation links. Assistive technologies use this landmark to allow users to skip directly to the navigation area.</div>
+      </div>
+      <div class="info-card" style="background:var(--lemon);border-color:#e8dc90">
+        <div class="ic-icon">📰</div>
+        <div class="ic-title">&lt;main&gt; &amp; &lt;article&gt;</div>
+        <div class="ic-desc">&lt;main&gt; holds the primary content of a page. &lt;article&gt; wraps self-contained content like blog posts or news items.</div>
+      </div>
+      <div class="info-card" style="background:var(--rose);border-color:var(--rose-mid)">
+        <div class="ic-icon">📦</div>
+        <div class="ic-title">&lt;section&gt; &amp; &lt;aside&gt;</div>
+        <div class="ic-desc">&lt;section&gt; groups thematically related content. &lt;aside&gt; holds supplementary content like sidebars or related links.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE FORM DEMO -->
+<section class="section-pad" style="background:var(--white)">
+  <div class="container" style="max-width:720px">
+    <span class="eyebrow" style="background:var(--sage);color:var(--sage-dark)">Live Demo</span>
+    <h2 class="section-title">Working HTML Form</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--sage-dark),var(--sage-mid))"></div>
+    <p class="section-sub">This form uses native HTML5 validation — <code style="font-family:var(--mono);background:var(--cream);padding:.1rem .4rem;border-radius:.3rem">required</code>, <code style="font-family:var(--mono);background:var(--cream);padding:.1rem .4rem;border-radius:.3rem">type="email"</code>, <code style="font-family:var(--mono);background:var(--cream);padding:.1rem .4rem;border-radius:.3rem">minlength</code> — no JavaScript needed for validation.</p>
+    <div class="demo-box mt-md">
+      <div class="demo-label">Live Interactive Demo</div>
+      <form class="form-demo" id="demoForm" novalidate>
+        <div class="f-grid">
+          <div class="f-row">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" placeholder="Roji" required minlength="2" />
+          </div>
+          <div class="f-row">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Khatiwada" required minlength="2" />
+          </div>
+        </div>
+        <div class="f-row">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" placeholder="roji@example.com" required />
+        </div>
+        <div class="f-row">
+          <label for="role">Applying For</label>
+          <select id="role" name="role">
+            <option value="">— Select a role —</option>
+            <option>Junior Full Stack Developer</option>
+            <option>Frontend Developer</option>
+            <option>Backend Developer</option>
+            <option>Graduate Software Engineer</option>
+          </select>
+        </div>
+        <div class="f-row">
+          <label for="message">Cover Note *</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell us a bit about yourself..." required minlength="20"></textarea>
+        </div>
+        <div class="f-row">
+          <label class="chk"><input type="checkbox" required /> I agree to the terms and conditions *</label>
+        </div>
+        <div id="formMsg" class="form-msg"></div>
+        <button type="submit" class="btn-demo bd-sage" style="margin-top:.5rem">Submit Application ✅</button>
+      </form>
+    </div>
+    <div class="code-wrap mt-lg">
+      <div class="code-bar">
+        <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
+        <span class="code-filename">form.html — HTML5 form with validation attributes</span>
+      </div>
+      <pre><span class="tg">&lt;form</span> <span class="at">action</span>=<span class="vl">"/submit"</span> <span class="at">method</span>=<span class="vl">"POST"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;label</span> <span class="at">for</span>=<span class="vl">"email"</span><span class="tg">&gt;</span>Email *<span class="tg">&lt;/label&gt;</span>
+  <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="vl">"email"</span>
+         <span class="at">id</span>=<span class="vl">"email"</span>
+         <span class="at">name</span>=<span class="vl">"email"</span>
+         <span class="at">required</span>
+         <span class="at">placeholder</span>=<span class="vl">"you@example.com"</span> <span class="tg">/&gt;</span>
+  <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="vl">"text"</span> <span class="at">required</span> <span class="at">minlength</span>=<span class="vl">"2"</span> <span class="tg">/&gt;</span>
+  <span class="tg">&lt;textarea</span> <span class="at">required</span> <span class="at">minlength</span>=<span class="vl">"20"</span><span class="tg">&gt;&lt;/textarea&gt;</span>
+  <span class="tg">&lt;button</span> <span class="at">type</span>=<span class="vl">"submit"</span><span class="tg">&gt;</span>Submit<span class="tg">&lt;/button&gt;</span>
+<span class="tg">&lt;/form&gt;</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE -->
+<section class="section-pad" style="background:var(--cream)">
+  <div class="container">
+    <span class="eyebrow" style="background:var(--sage);color:var(--sage-dark)">Tables</span>
+    <h2 class="section-title">Accessible HTML Table</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--sage-dark),var(--sage-mid))"></div>
+    <p class="section-sub">Tables should use <code style="font-family:var(--mono);background:var(--white);padding:.1rem .4rem;border-radius:.3rem">&lt;thead&gt;</code>, <code style="font-family:var(--mono);background:var(--white);padding:.1rem .4rem;border-radius:.3rem">&lt;th scope&gt;</code> and <code style="font-family:var(--mono);background:var(--white);padding:.1rem .4rem;border-radius:.3rem">&lt;caption&gt;</code> for full accessibility.</p>
+    <div class="demo-box mt-md" style="overflow-x:auto">
+      <div class="demo-label">Live Demo — HTML Semantic Table</div>
+      <table class="html-table">
+        <caption class="sr-only">CET138 Module Skills Summary</caption>
+        <thead>
+          <tr>
+            <th scope="col">Technology</th>
+            <th scope="col">Type</th>
+            <th scope="col">Key Feature</th>
+            <th scope="col">My Confidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>HTML5</td><td>Markup</td><td>Semantic elements &amp; accessibility</td><td>⭐⭐⭐⭐⭐</td></tr>
+          <tr><td>CSS3</td><td>Styling</td><td>Flexbox, Grid, Custom Properties</td><td>⭐⭐⭐⭐½</td></tr>
+          <tr><td>Bootstrap 5</td><td>Framework</td><td>Responsive grid &amp; components</td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>JavaScript</td><td>Language</td><td>DOM manipulation &amp; Fetch API</td><td>⭐⭐⭐⭐</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<nav class="page-nav">
+  <a href="fullstack.html" class="pn-link">
+    <div class="pn-arrow">←</div>
+    <div><div class="pn-dir">Previous</div><div class="pn-name">Section 01 — Full Stack</div></div>
+  </a>
+  <a href="css.html" class="pn-link">
+    <div><div class="pn-dir">Next</div><div class="pn-name">Section 03 — CSS</div></div>
+    <div class="pn-arrow">→</div>
+  </a>
+</nav>
+
+<footer class="footer">
+  <p>Built with passion 🔥 &nbsp; Real Code 💻 &nbsp; Big dreams 🚀 &nbsp; by Roji Khatiwada 🌸</p>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const drawer = document.getElementById('navDrawer');
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('open');
+    drawer.classList.toggle('open');
+  });
+
+  document.getElementById('demoForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const msg = document.getElementById('formMsg');
+    if (!this.checkValidity()) {
+      this.reportValidity();
+      msg.textContent = '⚠️ Please fill in all required fields correctly.';
+      msg.className = 'form-msg error';
+      return;
+    }
+    msg.textContent = '🎉 Application submitted successfully! (Demo — no data was sent.)';
+    msg.className = 'form-msg success';
+    this.reset();
+  });
+</script>
+</body>
+</html>

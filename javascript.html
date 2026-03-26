@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript — Roji Khatiwada</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Roji Khatiwada</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="about.html">About</a>
+      <a href="fullstack.html">Full Stack</a><a href="html.html">HTML</a>
+      <a href="css.html">CSS</a><a href="bootstrap.html">Bootstrap</a>
+      <a href="javascript.html" class="active">JavaScript</a>
+      <a href="about.html#contact" class="nav-hire">Hire Me →</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-drawer" id="navDrawer">
+  <a href="index.html">🏠 Home</a><a href="about.html">👤 About Me</a>
+  <a href="fullstack.html">🌐 Full Stack</a><a href="html.html">📄 HTML</a>
+  <a href="css.html">🎨 CSS</a><a href="bootstrap.html">⚡ Bootstrap</a>
+  <a href="javascript.html" class="active">⚙️ JavaScript</a>
+  <a href="about.html#contact">💼 Hire Me →</a>
+</div>
+
+<section class="page-hero" style="background:linear-gradient(135deg,var(--peach),var(--lemon),var(--rose))">
+  <div class="blob blob-1" style="background:var(--peach)"></div>
+  <div class="blob blob-2" style="background:var(--lemon)"></div>
+  <div class="page-hero-content">
+    <span class="eyebrow" style="background:var(--peach);color:var(--peach-dark)">Section 05</span>
+    <h1 class="section-title" style="margin-top:.5rem">JavaScript</h1>
+    <p class="section-sub" style="margin:0 auto;text-align:center">The language of the web — DOM manipulation, events, async/await, and the Fetch API. Four fully working demos below.</p>
+  </div>
+</section>
+
+<!-- COLOUR MIXER -->
+<section class="section-pad" style="background:var(--white)">
+  <div class="container">
+    <span class="eyebrow" style="background:var(--peach);color:var(--peach-dark)">Demo 01</span>
+    <h2 class="section-title">RGB Colour Mixer</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--peach-dark),var(--peach-mid))"></div>
+    <p class="section-sub">DOM manipulation — reading input values and updating the page in real time using <code style="font-family:var(--mono);background:var(--cream);padding:.1rem .4rem;border-radius:.3rem">addEventListener</code> and <code style="font-family:var(--mono);background:var(--cream);padding:.1rem .4rem;border-radius:.3rem">style</code>.</p>
+    <div class="demo-box mt-md">
+      <div class="demo-label">Live — drag the sliders</div>
+      <div class="colour-mixer">
+        <div class="cm-col"><label>🔴 Red: <span id="rVal">128</span></label><input type="range" id="rSlider" min="0" max="255" value="128"></div>
+        <div class="cm-col"><label>🟢 Green: <span id="gVal">100</span></label><input type="range" id="gSlider" min="0" max="255" value="100"></div>
+        <div class="cm-col"><label>🔵 Blue: <span id="bVal">200</span></label><input type="range" id="bSlider" min="0" max="255" value="200"></div>
+      </div>
+      <div class="cm-preview" id="colourPreview"></div>
+      <div class="cm-value" id="colourHex"></div>
+    </div>
+    <div class="code-wrap mt-md">
+      <div class="code-bar"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><span class="code-filename">colour-mixer.js</span></div>
+      <pre><span class="kw">const</span> r = document.<span class="fn">getElementById</span>(<span class="st">'rSlider'</span>);
+<span class="kw">const</span> g = document.<span class="fn">getElementById</span>(<span class="st">'gSlider'</span>);
+<span class="kw">const</span> b = document.<span class="fn">getElementById</span>(<span class="st">'bSlider'</span>);
+
+<span class="kw">function</span> <span class="fn">updateColour</span>() {
+  <span class="kw">const</span> colour = <span class="st">`rgb(${r.value}, ${g.value}, ${b.value})`</span>;
+  document.<span class="fn">getElementById</span>(<span class="st">'preview'</span>).style.background = colour;
+}
+
+[r, g, b].<span class="fn">forEach</span>(slider =&gt;
+  slider.<span class="fn">addEventListener</span>(<span class="st">'input'</span>, updateColour)
+);
+<span class="fn">updateColour</span>();</pre>
+    </div>
+  </div>
+</section>
+
+<!-- TO-DO APP -->
+<section class="section-pad" style="background:var(--cream)">
+  <div class="container" style="max-width:640px">
+    <span class="eyebrow" style="background:var(--peach);color:var(--peach-dark)">Demo 02</span>
+    <h2 class="section-title">To-Do App</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--peach-dark),var(--peach-mid))"></div>
+    <p class="section-sub">Arrays, DOM manipulation, and <code style="font-family:var(--mono);background:var(--white);padding:.1rem .4rem;border-radius:.3rem">localStorage</code> — tasks persist even after you refresh the page.</p>
+    <div class="demo-box mt-md">
+      <div class="demo-label">Live To-Do App — tasks are saved in localStorage</div>
+      <div class="todo-input-row">
+        <input type="text" id="todoInput" placeholder="Add a new task..." />
+        <button class="btn-demo bd-peach" id="todoAdd">Add ＋</button>
+      </div>
+      <div class="todo-list" id="todoList"></div>
+      <div style="margin-top:1rem;font-size:.78rem;color:var(--ink-soft);text-align:right" id="todoCount"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="section-pad" style="background:var(--white)">
+  <div class="container">
+    <span class="eyebrow" style="background:var(--peach);color:var(--peach-dark)">Demo 03</span>
+    <h2 class="section-title">Calculator</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--peach-dark),var(--peach-mid))"></div>
+    <p class="section-sub">State management and event handling — tracking an ongoing calculation across multiple button presses using JavaScript variables and conditional logic.</p>
+    <div class="demo-box mt-md" style="max-width:320px">
+      <div class="demo-label">Fully Working Calculator</div>
+      <div class="calc">
+        <div class="calc-screen" id="calcScreen">0</div>
+        <div class="calc-grid">
+          <button class="calc-btn cb-clr cb-wide" onclick="calcClear()">AC</button>
+          <button class="calc-btn cb-clr"         onclick="calcDel()">⌫</button>
+          <button class="calc-btn cb-op"          onclick="calcOp('/')">÷</button>
+          <button class="calc-btn cb-num"         onclick="calcNum('7')">7</button>
+          <button class="calc-btn cb-num"         onclick="calcNum('8')">8</button>
+          <button class="calc-btn cb-num"         onclick="calcNum('9')">9</button>
+          <button class="calc-btn cb-op"          onclick="calcOp('*')">×</button>
+          <button class="calc-btn cb-num"         onclick="calcNum('4')">4</button>
+          <button class="calc-btn cb-num"         onclick="calcNum('5')">5</button>
+          <button class="calc-btn cb-num"         onclick="calcNum('6')">6</button>
+          <button class="calc-btn cb-op"          onclick="calcOp('-')">−</button>
+          <button class="calc-btn cb-num"         onclick="calcNum('1')">1</button>
+          <button class="calc-btn cb-num"         onclick="calcNum('2')">2</button>
+          <button class="calc-btn cb-num"         onclick="calcNum('3')">3</button>
+          <button class="calc-btn cb-op"          onclick="calcOp('+')">＋</button>
+          <button class="calc-btn cb-num cb-wide" onclick="calcNum('0')">0</button>
+          <button class="calc-btn cb-num"         onclick="calcDot()">.</button>
+          <button class="calc-btn cb-eq"          onclick="calcEquals()">=</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FETCH API -->
+<section class="section-pad" style="background:var(--cream)">
+  <div class="container" style="max-width:680px">
+    <span class="eyebrow" style="background:var(--peach);color:var(--peach-dark)">Demo 04</span>
+    <h2 class="section-title">Fetch API — Live Data</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--peach-dark),var(--peach-mid))"></div>
+    <p class="section-sub">Async/await and the Fetch API — fetching real JSON data from an external API endpoint and displaying it on the page without a refresh.</p>
+    <div class="demo-box mt-md">
+      <div class="demo-label">Fetching from official-joke-api.appspot.com</div>
+      <div class="joke-box" id="jokeBox">Click the button to fetch a joke from the internet! 👆</div>
+      <div style="margin-top:1rem;display:flex;gap:.8rem;flex-wrap:wrap">
+        <button class="btn-demo bd-peach" id="fetchBtn">Fetch Joke 🎲</button>
+        <span id="fetchStatus" style="font-size:.8rem;color:var(--ink-soft);align-self:center"></span>
+      </div>
+    </div>
+    <div class="code-wrap mt-md">
+      <div class="code-bar"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><span class="code-filename">fetch-demo.js</span></div>
+      <pre><span class="kw">async function</span> <span class="fn">fetchJoke</span>() {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> res  = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="st">'https://official-joke-api.appspot.com/random_joke'</span>);
+    <span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>();
+    document.<span class="fn">getElementById</span>(<span class="st">'joke'</span>).textContent =
+      <span class="st">`${data.setup} — ${data.punchline}`</span>;
+  } <span class="kw">catch</span> (err) {
+    console.<span class="fn">error</span>(<span class="st">'Fetch failed:'</span>, err);
+  }
+}
+
+document.<span class="fn">getElementById</span>(<span class="st">'btn'</span>).<span class="fn">addEventListener</span>(<span class="st">'click'</span>, fetchJoke);</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ES6+ REFERENCE -->
+<section class="section-pad" style="background:var(--white)">
+  <div class="container">
+    <span class="eyebrow" style="background:var(--peach);color:var(--peach-dark)">ES6+ Reference</span>
+    <h2 class="section-title">Modern JavaScript Features</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--peach-dark),var(--peach-mid))"></div>
+    <div class="demo-box" style="overflow-x:auto">
+      <div class="demo-label">ES6+ Features Used in This Portfolio</div>
+      <table class="es6-table">
+        <thead><tr><th>Feature</th><th>What it does</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>const / let</td><td>Block-scoped variables — prefer const, use let when reassigning</td><td><code style="font-family:var(--mono);font-size:.8rem">const name = 'Roji'</code></td></tr>
+          <tr><td>Arrow functions</td><td>Shorter function syntax; lexically bind <em>this</em></td><td><code style="font-family:var(--mono);font-size:.8rem">arr.map(x => x * 2)</code></td></tr>
+          <tr><td>Template literals</td><td>Embed expressions in strings using backticks</td><td><code style="font-family:var(--mono);font-size:.8rem">`Hello ${name}!`</code></td></tr>
+          <tr><td>Destructuring</td><td>Unpack values from arrays or object properties</td><td><code style="font-family:var(--mono);font-size:.8rem">const {setup, punchline} = data</code></td></tr>
+          <tr><td>Spread operator</td><td>Expand iterable into individual elements</td><td><code style="font-family:var(--mono);font-size:.8rem">const copy = [...arr]</code></td></tr>
+          <tr><td>async / await</td><td>Write asynchronous code that reads synchronously</td><td><code style="font-family:var(--mono);font-size:.8rem">const res = await fetch(url)</code></td></tr>
+          <tr><td>Array methods</td><td>forEach, map, filter, find — functional iteration</td><td><code style="font-family:var(--mono);font-size:.8rem">arr.filter(x => x > 0)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<nav class="page-nav">
+  <a href="bootstrap.html" class="pn-link">
+    <div class="pn-arrow">←</div>
+    <div><div class="pn-dir">Previous</div><div class="pn-name">Section 04 — Bootstrap</div></div>
+  </a>
+  <a href="index.html" class="pn-link">
+    <div><div class="pn-dir">Back to</div><div class="pn-name">Home</div></div>
+    <div class="pn-arrow">🏠</div>
+  </a>
+</nav>
+
+<footer class="footer">
+  <p>Built with passion 🔥 &nbsp; Real Code 💻 &nbsp; Big dreams 🚀 &nbsp; by Roji Khatiwada 🌸</p>
+</footer>
+
+<script>
+// ── NAV ─────────────────────────────────────────────────────
+const toggle = document.getElementById('navToggle');
+const drawer = document.getElementById('navDrawer');
+toggle.addEventListener('click', () => {
+  toggle.classList.toggle('open');
+  drawer.classList.toggle('open');
+});
+
+// ── COLOUR MIXER ────────────────────────────────────────────
+function toHex(n) { return parseInt(n).toString(16).padStart(2, '0'); }
+function updateColour() {
+  const r = document.getElementById('rSlider').value;
+  const g = document.getElementById('gSlider').value;
+  const b = document.getElementById('bSlider').value;
+  document.getElementById('rVal').textContent = r;
+  document.getElementById('gVal').textContent = g;
+  document.getElementById('bVal').textContent = b;
+  const rgb = `rgb(${r},${g},${b})`;
+  const hex = `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+  document.getElementById('colourPreview').style.background = rgb;
+  document.getElementById('colourHex').textContent = hex + ' · ' + rgb;
+}
+['rSlider', 'gSlider', 'bSlider'].forEach(id =>
+  document.getElementById(id).addEventListener('input', updateColour)
+);
+updateColour();
+
+// ── TO-DO APP ───────────────────────────────────────────────
+let todos = JSON.parse(localStorage.getItem('roji_todos') || '[]');
+function saveTodos() { localStorage.setItem('roji_todos', JSON.stringify(todos)); }
+function renderTodos() {
+  const list = document.getElementById('todoList');
+  list.innerHTML = '';
+  todos.forEach((todo, i) => {
+    const item = document.createElement('div');
+    item.className = 'todo-item' + (todo.done ? ' done' : '');
+    item.innerHTML = `
+      <input type="checkbox" ${todo.done ? 'checked' : ''} onchange="toggleTodo(${i})"/>
+      <span>${todo.text}</span>
+      <button class="todo-del" onclick="deleteTodo(${i})">✕</button>`;
+    list.appendChild(item);
+  });
+  document.getElementById('todoCount').textContent =
+    todos.length ? `${todos.filter(t => t.done).length} of ${todos.length} done` : 'No tasks yet';
+}
+function addTodo() {
+  const inp = document.getElementById('todoInput');
+  const text = inp.value.trim();
+  if (!text) return;
+  todos.push({ text, done: false });
+  saveTodos(); renderTodos(); inp.value = '';
+}
+function toggleTodo(i) { todos[i].done = !todos[i].done; saveTodos(); renderTodos(); }
+function deleteTodo(i) { todos.splice(i, 1); saveTodos(); renderTodos(); }
+document.getElementById('todoAdd').addEventListener('click', addTodo);
+document.getElementById('todoInput').addEventListener('keydown', e => { if (e.key === 'Enter') addTodo(); });
+renderTodos();
+
+// ── CALCULATOR ──────────────────────────────────────────────
+let calcExpr = '', calcResult = false;
+function calcDisplay(v) { document.getElementById('calcScreen').textContent = v || '0'; }
+function calcNum(n) {
+  if (calcResult) { calcExpr = ''; calcResult = false; }
+  calcExpr += n; calcDisplay(calcExpr);
+}
+function calcOp(op) {
+  calcResult = false;
+  if (calcExpr && '+-*/'.includes(calcExpr.slice(-1))) calcExpr = calcExpr.slice(0, -1);
+  calcExpr += op; calcDisplay(calcExpr);
+}
+function calcDot() {
+  const parts = calcExpr.split(/[+\-*/]/);
+  if (!parts[parts.length - 1].includes('.')) { calcExpr += '.'; calcDisplay(calcExpr); }
+}
+function calcEquals() {
+  try {
+    const res = Function('"use strict";return (' + calcExpr + ')')();
+    const disp = parseFloat(res.toFixed(10)).toString();
+    calcDisplay(disp); calcExpr = disp; calcResult = true;
+  } catch { calcDisplay('Error'); calcExpr = ''; }
+}
+function calcClear() { calcExpr = ''; calcResult = false; calcDisplay('0'); }
+function calcDel() { calcExpr = calcExpr.slice(0, -1); calcDisplay(calcExpr || '0'); }
+
+// ── FETCH API ───────────────────────────────────────────────
+document.getElementById('fetchBtn').addEventListener('click', async function() {
+  const box = document.getElementById('jokeBox');
+  const status = document.getElementById('fetchStatus');
+  this.disabled = true;
+  box.textContent = '⏳ Fetching from the API...';
+  status.textContent = 'GET https://official-joke-api.appspot.com/random_joke';
+  try {
+    const res  = await fetch('https://official-joke-api.appspot.com/random_joke');
+    const data = await res.json();
+    box.textContent = `${data.setup} — ${data.punchline} 😄`;
+    status.textContent = '✅ 200 OK';
+  } catch (err) {
+    box.textContent = '❌ Fetch failed. Check your internet connection.';
+    status.textContent = 'Network error';
+  }
+  this.disabled = false;
+});
+</script>
+</body>
+</html>
